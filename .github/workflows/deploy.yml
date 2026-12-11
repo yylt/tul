@@ -26,7 +26,9 @@ jobs:
         run: |
           npm install -g wrangler
       - name: Install worker-build
-        run: cargo install -q worker-build --version 0.8.5
+        run: |
+          WORKER_VERSION=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock", "rb"))["package"] if p["name"] == "worker"))')
+          cargo install -q worker-build --version "=$WORKER_VERSION" --locked
       - name: Build tul-cv WASM assets (if enabled)
         if: ${{ github.event.inputs.enable_tul_cv == 'true' }}
         run: |

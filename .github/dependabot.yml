@@ -3,6 +3,7 @@ updates:
   - package-ecosystem: "cargo"
     directories: # Location of your Cargo.toml and Cargo.lock files
       - "/"
+    versioning-strategy: increase
     schedule:
       interval: daily
   # Enable version updates for GitHub Actions

@@ -21,7 +21,8 @@ jobs:
         run: make ci
       - name: Build worker (default features, no tul_cv)
         run: |
-          cargo install -q worker-build --version 0.8.5
+          WORKER_VERSION=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock", "rb"))["package"] if p["name"] == "worker"))')
+          cargo install -q worker-build --version "=$WORKER_VERSION" --locked
           chmod +x scripts/build-worker.sh
           scripts/build-worker.sh --dev
       - name: Build worker with tul_cv feature
