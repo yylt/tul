@@ -11,7 +11,7 @@ resolver = "2"
 [workspace.dependencies]
 # Requested by the cv module. The resolved version is dictated by `worker`
 # (and the js-sys/web-sys lockstep exact pins), so never pin this to `=x.y.z`.
-wasm-bindgen = "0.2"
+wasm-bindgen = "0.2.130"
 
 [package]
 name = "tul"
@@ -34,13 +34,13 @@ default = []
 tul_cv = []
 
 [dependencies]
-worker = { version = "0.8.6", features = ["http"], default-features = false }
-futures-util = { version = "0.3.32", default-features = false }
-tokio = { version = "1.52.3", features = ["io-util", "sync"], default-features = false }
-getrandom = { version = "0.4", features = ["wasm_js"], default-features = false }
-sha2 = { version = "0.11.0", default-features = false }
-serde_json = { version = "1", default-features = false }
-pin-project-lite = "0.2.17"
+worker = { version = "0.9.0", features = ["http"], default-features = false }
+futures-util = { version = "0.3.34", default-features = false }
+tokio = { version = "1.54.1", features = ["io-util", "sync"], default-features = false }
+getrandom = { version = "0.4.4", features = ["wasm_js"], default-features = false }
+sha2 = { version = "0.11.3", default-features = false }
+serde_json = { version = "1.0.157", default-features = false }
+pin-project-lite = "0.2.19"
 
 [profile.release]
 opt-level = "z"

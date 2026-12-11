@@ -34,11 +34,8 @@ jobs:
 
       - name: Install worker-build
         run: |
-          if ! command -v worker-build &> /dev/null; then
-            cargo install worker-build --version 0.8.5
-          else
-            echo "worker-build already installed"
-          fi
+          WORKER_VERSION=$(python3 -c 'import tomllib; print(next(p["version"] for p in tomllib.load(open("Cargo.lock", "rb"))["package"] if p["name"] == "worker"))')
+          cargo install worker-build --version "=$WORKER_VERSION" --locked
 
       - name: Install wrangler
         run: npm install -g wrangler
