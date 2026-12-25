@@ -20,7 +20,7 @@ image = { version = "0.25.10", default-features = false, features = ["png", "jpe
 font8x8 = "0.3.1"
 
 # PDF generation (pure Rust)
-pdf-writer = "0.15.0"
+pdf-writer = "0.16.0"
 
 # text
 # pulldown-cmark without getopts (the CLI feature is only for the binary)
